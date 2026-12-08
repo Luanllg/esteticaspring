@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<div th:replace="cabecalho :: head"></div>
+
+	<title>Estética Automotiva - Início</title>
+</head>
+<body>
+	<div th:replace="menu :: menu"></div>
+
+	<div class="container my-2">
+		<h1>Estética Automotiva</h1>
+		<p class="lead">Gerencie o catálogo de serviços e os agendamentos de veículos.</p>
+
+		<div class="row">
+			<div class="col-md-4 mb-3">
+				<div class="card h-100">
+					<div class="card-body">
+						<h5 class="card-title">Serviços</h5>
+						<p class="card-text">Lavagem, polimento, vitrificação e outros serviços oferecidos.</p>
+						<a class="btn btn-primary" th:href="@{/servicos}">Acessar</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-3">
+				<div class="card h-100">
+					<div class="card-body">
+						<h5 class="card-title">Agendamentos</h5>
+						<p class="card-text">Horários marcados pelos clientes para cada veículo e serviço.</p>
+						<a class="btn btn-primary" th:href="@{/agendamentos}">Acessar</a>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 mb-3">
+				<div class="card h-100">
+					<div class="card-body">
+						<h5 class="card-title">Usuários</h5>
+						<p class="card-text">Cadastro de usuários do sistema.</p>
+						<a class="btn btn-primary" th:href="@{/users}">Acessar</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<nav th:fragment="menu" class="navbar navbar-expand navbar-dark bg-dark mb-4">
+	<a class="navbar-brand" th:href="@{/}">Estética Automotiva</a>
+	<ul class="navbar-nav mr-auto">
+		<li class="nav-item">
+			<a class="nav-link" th:href="@{/servicos}">Serviços</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" th:href="@{/agendamentos}">Agendamentos</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" th:href="@{/users}">Usuários</a>
+		</li>
+	</ul>
+	<form th:action="@{/logout}" method="post" class="form-inline">
+		<button type="submit" class="btn btn-outline-light btn-sm">Sair</button>
+	</form>
+</nav>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<div th:replace="cabecalho :: head"></div>
+
+	<title>Estética Automotiva - Agendamento</title>
+</head>
+<body>
+	<div th:replace="menu :: menu"></div>
+
+	<div class="container my-2">
+		<h2>Agendamento</h2>
+		<form action="#"
+		      method="POST"
+		      th:action="@{/agendamentos/save}"
+		      th:object="${agendamento}">
+
+			<input type="hidden" th:field="*{id}">
+
+			<div class="form-group">
+				<label for="nomeCliente">Cliente</label>
+				<input type="text" class="form-control col-md-6"
+				       placeholder="Nome do cliente"
+				       th:field="*{nomeCliente}" th:errorclass="is-invalid">
+				<div class="invalid-feedback" th:errors="*{nomeCliente}"></div>
+			</div>
+
+			<div class="form-group">
+				<label for="modelo">Modelo do veículo</label>
+				<input type="text" class="form-control col-md-6"
+				       placeholder="Ex.: Honda Civic"
+				       th:field="*{modelo}" th:errorclass="is-invalid">
+				<div class="invalid-feedback" th:errors="*{modelo}"></div>
+			</div>
+
+			<div class="form-group">
+				<label for="placa">Placa</label>
+				<input type="text" class="form-control col-md-3" maxlength="7"
+				       placeholder="ABC1D23"
+				       th:field="*{placa}" th:errorclass="is-invalid">
+				<div class="invalid-feedback" th:errors="*{placa}"></div>
+			</div>
+
+			<div class="form-group">
+				<label for="dataHora">Data e hora</label>
+				<input type="datetime-local" class="form-control col-md-4"
+				       th:field="*{dataHora}" th:errorclass="is-invalid">
+				<div class="invalid-feedback" th:errors="*{dataHora}"></div>
+			</div>
+
+			<div class="form-group">
+				<label for="servico">Serviço</label>
+				<select class="form-control col-md-6"
+				        th:field="*{servico}" th:errorclass="is-invalid">
+					<option value="">Selecione um serviço...</option>
+					<option th:each="s : ${servicos}"
+					        th:value="${s.id}"
+					        th:text="${s.nome}"></option>
+				</select>
+				<div class="invalid-feedback" th:errors="*{servico}"></div>
+			</div>
+
+			<button type="submit" class="btn btn-info col-md-2">Salvar</button>
+		</form>
+		<hr>
+		<a class="btn btn-secondary" th:href="@{/agendamentos}">Agendamentos</a>
+	</div>
+</body>
+</html>
